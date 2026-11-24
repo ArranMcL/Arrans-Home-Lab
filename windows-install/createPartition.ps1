@@ -49,12 +49,12 @@ try {
     # Get the drive letter Windows assgined the mounted ISO
     $isoVolume = $iso | Get-Volume
     $isoLetter = $isoVolume.DriveLetter
-    $source = "$isoLetter`:\"
-    $dest = "$RecoveryLetter`:\"
+    $sourceArg = "`"${isoLetter}:`""
+    $destArg   = "`"${RecoveryLetter}:`""
 
     # Copy BOOT.EFI and initramfs to the new recovery partition from the ISO
     Start-Process robocopy.exe `
-        -ArgumentList @("`"$source`"", "`"$dest`"", "/E", "/COPY:DAT") `
+        -ArgumentList @($sourceArg, $destArg, "/E", "/COPY:DAT") `
         -Wait `
         -NoNewWindow | Out-Null
 }
