@@ -1,7 +1,7 @@
-while($true){
+:confirm while($true){
     $userConfirmation = (Read-Host "Do you acknoledge that running this script will wipe your device? (y/n)").Trim().ToLower()
     switch($userConfirmation){
-        "y" {break}
+        "y" {break confirm}
         "n" {exit 1}
         default { Write-Host "Please enter 'y' or 'n'." }
     }
