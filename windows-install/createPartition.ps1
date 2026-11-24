@@ -2,7 +2,6 @@ $ErrorActionPreference = "Stop"
 $RecoverySizeGB = 3
 $RecoveryLetter = "R"
 $WorkDir = "$env:TEMP\AlpineRecovery"
-$IsoUrl = "https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/x86_64/alpine-standard-latest-x86_64.iso"
 # {c12a7328-f81f-11d2-ba4b-00a0c93ec93b} specifically means "EFI System Partition".
 $EspType = "{c12a7328-f81f-11d2-ba4b-00a0c93ec93b}"
 # Speed up Invoke-WebRequest in Windows PowerShell by disabling its frequent console progress bar updates.
@@ -33,6 +32,14 @@ Format-Volume `
 # Download Alpine ISO
 New-Item -ItemType Directory -Force -Path $WorkDir | Out-Null
 $IsoPath = Join-Path $WorkDir "alpine-standard.iso"
+$BaseUrl = "https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/x86_64/"
+$html = (Invoke-WebRequest -Uri $BaseUrl -UseBasicParsing).Content
+$match = [regex]::Match($html, 'href="(alpine-standard-[0-9.]+-x86_64\.iso)"')
+if (-not $match.Success) {
+    throw "Could not find an alpine-standard x86_64 ISO link at $BaseUrl"
+}
+$IsoUrl = $BaseUrl + $match.Groups[1].Value
+Write-Host "Resolved ISO URL: $IsoUrl"
 Invoke-WebRequest -Uri $IsoUrl -OutFile $IsoPath
 
 # Mount ISO
