@@ -60,7 +60,7 @@ $sourceArg = '"' + $isoLetter + ':"'
 $destArg   = '"' + $RecoveryLetter + ':"'
 
 # Copy ISO to Recovery
-Start-Process robocopy.exe -ArgumentList @($sourceArg, $destArg, "/E", "/COPY:DAT") -Wait -NoNewWindow
+Start-Process robocopy.exe -ArgumentList @($sourceArg, $destArg, "/E") -Wait -NoNewWindow
 
 # Unmount ISO
 Dismount-DiskImage -ImagePath $isoPath | Out-Null
